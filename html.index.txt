@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journey To YES 💍</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+color:white;
+text-align:center;
+background:black;
+overflow-x:hidden;
+}
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+position:relative;
+}
+video.bg{
+position:fixed;
+top:0;left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-1;
+filter:brightness(0.4);
+}
+button{
+padding:14px 24px;
+border:none;
+border-radius:40px;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+transition:.3s;
+}
+button:hover{transform:scale(1.1);}
+.start{background:#ff4d6d;color:white;}
+.yes{background:#00c853;color:white;}
+.no{background:#ff1744;color:white;}
+.card{
+background:rgba(255,255,255,0.1);
+margin:15px;
+padding:20px;
+border-radius:20px;
+animation:fadeUp 1s ease;
+}
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(40px);}
+to{opacity:1;transform:translateY(0);}
+}
+.hidden{display:none;}
+.heart{
+position:fixed;
+color:red;
+font-size:22px;
+animation:float 5s linear infinite;
+}
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+#ring{
+font-size:80px;
+animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<video class="bg" autoplay muted loop>
+<source src="https://cdn.coverr.co/videos/coverr-a-couple-walking-under-the-stars-1579/1080p.mp4">
+</video>
+
+<section id="opening">
+<h1 id="typing"></h1>
+<button class="start" onclick="startStory()">Start Our Story ❤️</button>
+</section>
+
+<section id="timeline" class="hidden">
+<h1>Our Journey ❤️</h1>
+<div class="card">🤝 First Meet — Everything changed that day.</div>
+<div class="card">😅 First Fight — We learned love is strong.</div>
+<div class="card">😂 First Laugh — Happiness became real.</div>
+<div class="card">📸 Memories — Every moment priceless.</div>
+<button onclick="games()">Next 😏</button>
+</section>
+
+<section id="games" class="hidden">
+<h1>Little Fun 😏</h1>
+<p>Who loves more?</p>
+<button onclick="love()">50%</button>
+<button onclick="love()">80%</button>
+<button onclick="love()">100%</button>
+<button onclick="love()">Infinity ❤️</button>
+<br>
+<button onclick="hearts()">Hug 🤗</button>
+<button onclick="secret()">Secret 🔐</button>
+<p id="secretText" class="hidden">You are my peace, my chaos, my forever ❤️</p>
+<br>
+<button onclick="fakeEnd()">Continue</button>
+</section>
+
+<section id="fake" class="hidden">
+<h1>Thank you for being part of my life… The End</h1>
+</section>
+
+<section id="proposal" class="hidden">
+<div id="ring">💍</div>
+<h1>Will you be mine forever?</h1>
+<button class="yes" onclick="yes()">YES ❤️</button>
+<button class="no" onclick="move(this)">THINK AGAIN 😜</button>
+<h2 id="result"></h2>
+</section>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9a4d1f42f4.mp3">
+</audio>
+
+<script>
+let text="Wait… before you scroll… I need to tell you something important…";
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,40);
+}}
+type();
+
+function startStory(){
+opening.classList.add("hidden");
+timeline.classList.remove("hidden");
+}
+function games(){
+timeline.classList.add("hidden");
+document.getElementById("games").classList.remove("hidden");
+}
+function love(){alert("Obviously YOU ❤️");}
+function hearts(){
+for(let i=0;i<25;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+}}
+function secret(){
+secretText.classList.remove("hidden");
+}
+function fakeEnd(){
+document.getElementById("games").classList.add("hidden");
+document.getElementById("fake").classList.remove("hidden");
+setTimeout(()=>{
+fake.classList.add("hidden");
+proposal.classList.remove("hidden");
+},3000);
+}
+function yes(){
+result.innerHTML="She Said YES ❤️ 🎉";
+hearts();
+}
+function move(btn){
+btn.style.position="absolute";
+btn.style.top=Math.random()*80+"%";
+btn.style.left=Math.random()*80+"%";
+}
+</script>
+
+</body>
+</html>
